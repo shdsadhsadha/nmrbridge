@@ -7,9 +7,9 @@ import os
 class Config:
     # ==================== 路径 ====================
     # 数据路径
-    RAW_DIR = "/root/autodl-tmp/data/raw"
+    RAW_DIR = "data/raw"
     RAW_DATA_PATH = os.path.join(RAW_DIR, "nmrmind_merged.jsonl")
-    PROCESSED_DIR = "/root/autodl-tmp/data/processed"
+    PROCESSED_DIR = "data/processed"
     TRAIN_PATH = os.path.join(PROCESSED_DIR, "train.jsonl")
     VAL_PATH = os.path.join(PROCESSED_DIR, "val.jsonl")
     TEST_PATH = os.path.join(PROCESSED_DIR, "test.jsonl")

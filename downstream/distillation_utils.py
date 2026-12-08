@@ -47,7 +47,7 @@ class Predictor(nn.Module):
         return logit
 
 
-def load_checkpoint(pretrained_pth, EDPredictor,
+def load_checkpoint(pretrained_pth, NMRPredictor,
                     optimizer=None, lr_scheduler=None, logger=None):
     log = logger.info if logger is not None else print
     flag = False
@@ -55,7 +55,7 @@ def load_checkpoint(pretrained_pth, EDPredictor,
     if os.path.isfile(pretrained_pth):
         pretrained_model = torch.load(pretrained_pth)
         resume_desc = pretrained_model["desc"]
-        model_list = [("EDPredictor", EDPredictor)]
+        model_list = [("NMRPredictor", NMRPredictor)]
         if optimizer is not None:
             model_list.append(("optimizer", optimizer, "optimizer"))
         if lr_scheduler is not None:

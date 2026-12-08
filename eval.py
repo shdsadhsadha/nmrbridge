@@ -33,11 +33,11 @@ from NMR_teacher.model.predictor import NMRPredictor
 
 def parse_args():
     parser = argparse.ArgumentParser(description='Evaluate NMR Proxy Teacher')
-    parser.add_argument('--val_path', type=str, default='/root/autodl-tmp/data/processed/val.jsonl',
+    parser.add_argument('--val_path', type=str, default='data/processed/val.jsonl',
                         help='验证集 jsonl 路径')
     parser.add_argument('--nmr_feat_path', type=str, default='./datasets/nmr_feats_val.pkl',
                         help='预提取的 NMR 特征 pkl')
-    parser.add_argument('--teacher_ckpt', type=str, default='/root/logs/nmr_proxy_teacher/ckpts/best_epoch=29_loss=0.0115.pth',
+    parser.add_argument('--teacher_ckpt', type=str, default='checkpoints/nmr_proxy_teacher/best_epoch=29_loss=0.0115.pth',
                         help='训练好的 teacher checkpoint (.pth)')
     parser.add_argument('--mol_pretrain_path', type=str,
                         default='./scripts/checkpoint/mol_pretrain/best_mol_encoder.pt',

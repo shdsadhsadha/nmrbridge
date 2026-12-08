@@ -1,10 +1,8 @@
 """
-分子拓扑图特征化工具
-替代 ED-teacher 中的多视角结构图像加载
+NMRBridge 分子拓扑图特征化工具
 
 功能：
 - 将 SMILES 转为 padded 分子图（节点特征 + 邻接矩阵 + 节点 mask）
-- 类比 ED-teacher 中 load_structural_image_data_list / read_image 等函数
 """
 
 import numpy as np
@@ -71,14 +69,7 @@ def atom_features(atom) -> np.ndarray:
 
 def smiles_to_graph(smiles: str, max_nodes: int = 64, add_self_loops: bool = True):
     """
-    将 SMILES 转为 padded 分子图
-
-    类比 ED-teacher 中：
-    - read_image() → 读取多视角图像
-    - transforms → 图像变换
-
-    这里：
-    - SMILES → RDKit mol → 节点特征 + 邻接矩阵
+    将 SMILES 转为 padded 分子图（SMILES -> RDKit mol -> 节点特征 + 邻接矩阵）
 
     Returns:
         x:         (max_nodes, NODE_FEAT_DIM) float32  节点特征

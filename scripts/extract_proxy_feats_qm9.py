@@ -29,14 +29,14 @@
 用法（有表头 csv）:
     python scripts/extract_proxy_feats_qm9.py \
         --csv_path ./data/QM9/qm9.csv \
-        --teacher_ckpt /root/teacher/nmr_proxy_teacher/ckpts/best_epoch=29_loss=0.0115.pth \
+        --teacher_ckpt checkpoints/nmr_proxy_teacher/best_epoch=29_loss=0.0115.pth \
         --output_path ./data/QM9/nmr_teacher_feats.npy
 
 用法（无表头，每行一个 smiles）:
     python scripts/extract_proxy_feats_qm9.py \
         --csv_path ./data/QM9/qm9_smiles.txt \
         --no_header \
-        --teacher_ckpt /root/teacher/nmr_proxy_teacher/ckpts/best_epoch=29_loss=0.0115.pth \
+        --teacher_ckpt checkpoints/nmr_proxy_teacher/best_epoch=29_loss=0.0115.pth \
         --output_path ./data/QM9/nmr_teacher_feats.npy
 """
 
@@ -58,12 +58,12 @@ from torch_geometric.data import Batch
 
 def parse_args():
     parser = argparse.ArgumentParser()
-    parser.add_argument('--csv_path', type=str, default='/root/nmr-data/QM9_subset/processed/smiles.csv',
+    parser.add_argument('--csv_path', type=str, default='data/QM9_subset/processed/smiles.csv',
                         help='输入文件路径：可以是带 smiles 列的 csv，或每行一个 smiles 的 txt/csv')
     parser.add_argument('--no_header', action='store_true',
                     help='如果文件没有表头，且每行一个 smiles，则开启')
-    parser.add_argument('--teacher_ckpt', type=str, default='/root/teacher/nmr_proxy_teacher/ckpts/best_epoch=29_loss=0.0115.pth')
-    parser.add_argument('--output_path', type=str, default='/root/nmr-data/QM9_subset/processed/nmr_teacher_feats.npy')
+    parser.add_argument('--teacher_ckpt', type=str, default='checkpoints/nmr_proxy_teacher/best_epoch=29_loss=0.0115.pth')
+    parser.add_argument('--output_path', type=str, default='data/QM9_subset/processed/nmr_teacher_feats.npy')
     parser.add_argument('--hidden_dim', type=int, default=256)
     parser.add_argument('--num_layers', type=int, default=4)
     parser.add_argument('--proj_dim', type=int, default=256)
