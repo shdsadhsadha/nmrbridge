@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.ipynb_checkpoints/
+*.log
+.DS_Store
+downstream/output/
+downstream/all_results*.txt
+downstream/final_table*.txt
+output/
+logs/
+tb/
